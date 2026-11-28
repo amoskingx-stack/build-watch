@@ -1,0 +1,7 @@
+{"ts": "2026-11-27T23:38:51.668945Z", "event": "started", "detail": "repo=amoskingx/demo run=latest mock=True"}
+{"ts": "2026-11-27T23:38:51.669098Z", "event": "kill_switch_checked", "engaged": false, "detail": "clear"}
+{"ts": "2026-11-27T23:38:51.669251Z", "event": "run_fetched", "run_id": "mock-1", "branch": "main", "conclusion": "failure", "detail": "failed run mock-1 on main"}
+{"ts": "2026-11-27T23:38:51.669400Z", "event": "log_fetched", "bytes_total": 703, "bytes_kept": 703, "redactions": 0, "detail": "failed log kept, 0 secret-like lines redacted"}
+{"ts": "2026-11-27T23:38:51.669466Z", "event": "diagnosis", "diagnosis": {"cause": "Gradle build failed: unresolved reference in compileDebugKotlin (mock).", "confidence": 0.85, "fixable": false, "suggested_fix": "Fix the unresolved reference in the failing Kotlin file, then push again.", "retry_safe": false}, "detail": "cause: Gradle build failed: unresolved reference in compileDebugKotlin (mock). (confidence 0.85)"}
+{"ts": "2026-11-27T23:38:51.669606Z", "event": "action", "action": "suggest_and_stop", "detail": "wrote traces/suggestion-mock-1.md; no retry (not safe / not fixable / low confidence)"}
+{"ts": "2026-11-27T23:38:51.669652Z", "event": "finished", "action": "suggested", "detail": "stopped after suggestion; human takes it from here"}
