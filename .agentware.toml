@@ -1,0 +1,3 @@
+[agent]
+track = "Developer Workflow"
+pitch = "BuildWatch: a watchdog that reads a failed GitHub Actions log, diagnoses the cause, retries once if safe, otherwise leaves a fix suggestion and stops — fully traced, with a kill switch."

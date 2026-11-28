@@ -1,0 +1,7 @@
+# Never commit secrets. Keys live in .env (local only).
+.env
+# Python bytecode
+__pycache__/
+*.pyc
+# Kill switch is a local runtime file, not part of the repo.
+STOP
