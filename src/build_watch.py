@@ -24,7 +24,7 @@ from zhipu_client import diagnose, load_api_key  # noqa: E402
 MAX_LOG_CHARS = 12000
 RETRY_MIN_CONFIDENCE = 0.7
 SECRET_RE = re.compile(
-    r"(?i)(token|api[_-]?key|secret|password|passwd|bearer)\s*[:=]\s*\S+"
+    r"(?i)(token|api[_-]?key|secret|password|passwd|bearer|[\w-]*key)\s*[:=]\s*\S+"
 )
 
 
