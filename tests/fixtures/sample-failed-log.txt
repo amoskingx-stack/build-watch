@@ -1,0 +1,16 @@
+Run started: 2026-11-28T02:05:00Z
+Run 123456789 on main
+✓ Set up job
+✓ Checkout
+✓ Set up JDK 17
+✓ Run ./gradlew assembleDebug
+  > Task :app:compileDebugKotlin FAILED
+  e: file:///home/runner/work/demo/demo/app/src/main/java/com/example/demo/MainActivity.kt: (42, 17): Unresolved reference: viewBinding
+  e: file:///home/runner/work/demo/demo/app/src/main/java/com/example/demo/MainActivity.kt: (43, 9): Unresolved reference: binding
+  FAILURE: Build failed with an exception.
+  * What went wrong:
+  Execution failed for task ':app:compileDebugKotlin'.
+  > Compilation error. See log for more details.
+  * Try:
+  > Run with --stacktrace to get the stack trace.
+Error: Process completed with exit code 1.
