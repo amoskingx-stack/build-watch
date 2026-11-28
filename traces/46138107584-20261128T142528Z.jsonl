@@ -1,0 +1,7 @@
+{"ts": "2026-11-28T14:25:28.627748Z", "event": "started", "detail": "repo=amoskingx-stack/build-watch run=46138107584 mock=False"}
+{"ts": "2026-11-28T14:25:28.627929Z", "event": "kill_switch_checked", "engaged": false, "detail": "clear"}
+{"ts": "2026-11-28T14:25:32.111982Z", "event": "run_fetched", "run_id": "46138107584", "branch": "?", "conclusion": "failure", "detail": "failed run 46138107584 on ?"}
+{"ts": "2026-11-28T14:25:32.115087Z", "event": "log_fetched", "bytes_total": 4123, "bytes_kept": 4123, "redactions": 0, "detail": "failed log kept, 0 secret-like lines redacted"}
+{"ts": "2026-11-28T14:25:37.498377Z", "event": "diagnosis", "diagnosis": {"cause": "Failed to connect to npm registry due to network connectivity issues.", "confidence": 1, "fixable": true, "suggested_fix": "Check your network connection and ensure you can reach registry.npmjs.org.", "retry_safe": true}, "detail": "cause: Failed to connect to npm registry due to network connectivity issues. (confidence 1.00)"}
+{"ts": "2026-11-28T14:25:39.005007Z", "event": "action", "action": "retry", "returncode": 0, "detail": "retried failed jobs of run 46138107584"}
+{"ts": "2026-11-28T14:25:39.005180Z", "event": "finished", "action": "retried_once", "detail": "one retry done; will not retry this run again"}
