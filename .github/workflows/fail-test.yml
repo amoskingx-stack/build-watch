@@ -1,0 +1,20 @@
+# fail-test — deliberate, non-transient failure (code/config error).
+# Used by the Day-1 end-to-end test: BuildWatch must diagnose this,
+# write a fix suggestion and STOP (no retry — a code error is never retry_safe).
+# Written inside the Agentware 72h window, 2026-11-28. Test fixture only.
+name: fail-test
+on:
+  push:
+    paths:
+      - '.github/workflows/fail-test.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deliberate failure (code error)
+        run: |
+          echo "error: build failed — simulated code error"
+          echo "Error: Process completed with exit code 1."
+          exit 1

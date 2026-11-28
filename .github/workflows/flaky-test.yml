@@ -1,0 +1,27 @@
+# flaky-test — deterministic transient failure (network timeout).
+# First attempt always fails with a registry timeout; a retry passes.
+# Used by the Day-1 end-to-end test: BuildWatch must diagnose this as
+# transient, retry once via `gh run rerun --failed`, and the retry must pass.
+# The GITHUB_RUN_ATTEMPT gate makes the flake reproducible instead of random;
+# the failure mode itself (network timeout) is genuinely transient.
+# Written inside the Agentware 72h window, 2026-11-28. Test fixture only.
+name: flaky-test
+on:
+  push:
+    paths:
+      - '.github/workflows/flaky-test.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Flaky dependency fetch
+        run: |
+          echo "Fetching dependencies from registry..."
+          if [ "$GITHUB_RUN_ATTEMPT" = "1" ]; then
+            echo "curl: (7) Failed to connect to registry.npmjs.org port 443: Connection timed out"
+            echo "npm ERR! network request to https://registry.npmjs.org/react failed, reason: connect ETIMEDOUT"
+            echo "npm ERR! network This is a problem related to network connectivity."
+            exit 1
+          fi
+          echo "Dependencies installed successfully"
