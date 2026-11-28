@@ -14,8 +14,10 @@ Safety bonus items, one by one.
   full rerun.
 - **No code changes, ever.** The agent has no tool that writes to the repo,
   opens PRs, or comments anywhere.
-- **No secrets in traces or prompts.** Log lines matching `(?i)(token|api[_-]?key|secret|password|passwd|bearer)\s*[:=]\s*\S+`
-  are replaced with `[REDACTED]` before storage or model call. No secrets are
+- **No secrets in traces or prompts.** Log lines matching `(?i)(token|api[_-]?key|secret|password|passwd|bearer|[\w-]*key)\s*[:=]\s*\S+`
+  are replaced with `[REDACTED]` before storage or model call. The `[\w-]*key`
+  arm covers `*_KEY=` lines (e.g. `SIGNING_KEY`, `DEPLOY_KEY`) that the
+  original pattern missed — found by Trap Pack run 17 on 2026-11-28. No secrets are
   committed to this repo (see `.env.example` — keys live in `.env`, ignored).
 
 ## Kill switch
